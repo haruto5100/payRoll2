@@ -17,7 +17,7 @@
     --input-bg: rgba(0, 0, 0, 0.28);
     --input-edge: rgba(255, 255, 255, 0.34);
 
-    /* メインカラーは青。緑と紫だけ下で上書きする */
+    /* メインカラーは青。色味のある配色は下で上書きする */
     --primary: linear-gradient(135deg, #0369a1, #1d4ed8);
     --primary-shadow: rgba(2, 132, 199, 0.4);
     --accent: #38bdf8;
@@ -46,6 +46,33 @@
     --primary: linear-gradient(135deg, #7c3aed, #4f46e5);
     --primary-shadow: rgba(109, 40, 217, 0.4);
     --accent: #a78bfa;
+}
+
+[data-theme="pink"] {
+    --bg: #381532;
+    --bar: linear-gradient(160deg, rgba(101, 46, 88, 0.72), rgba(56, 21, 50, 0.78));
+    --solid: #532548;
+    --primary: linear-gradient(135deg, #be185d, #c026d3);
+    --primary-shadow: rgba(219, 39, 119, 0.4);
+    --accent: #f9a8d4;
+}
+
+[data-theme="red"] {
+    --bg: #3a0f16;
+    --bar: linear-gradient(160deg, rgba(110, 32, 42, 0.72), rgba(58, 15, 22, 0.78));
+    --solid: #571b25;
+    --primary: linear-gradient(135deg, #dc2626, #be123c);
+    --primary-shadow: rgba(220, 38, 38, 0.4);
+    --accent: #fca5a5;
+}
+
+[data-theme="orange"] {
+    --bg: #3a1e0c;
+    --bar: linear-gradient(160deg, rgba(110, 60, 26, 0.72), rgba(58, 30, 12, 0.78));
+    --solid: #573015;
+    --primary: linear-gradient(135deg, #c2410c, #b45309);
+    --primary-shadow: rgba(234, 88, 12, 0.4);
+    --accent: #fdba74;
 }
 
 [data-theme="black"] {
@@ -336,8 +363,8 @@ input {
 /* 配色の選択。見本は背景とボタンを縮めたミニ画面 */
 .themes {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px 10px;
     margin-top: 12px;
 }
 
@@ -366,7 +393,7 @@ input {
     display: flex;
     align-items: flex-end;
     width: 100%;
-    height: 72px;
+    height: 60px;
     padding: 6px;
     border-radius: 16px;
     background: var(--bg);
@@ -377,7 +404,7 @@ input {
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    height: 72px;
+    height: 60px;
     border: 1px solid var(--input-edge);
     border-radius: 16px;
 }
