@@ -2,75 +2,105 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>PayRoll2 ver.2.0</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
+    <div class="app">
         <header class="header">
-            <h1 class="title">payRoll <span class="version">ver.2.0</span></h1>
-            <p class="tagline">給与計算システム</p>
+            <h1>payRoll <span class="version">ver.2.0</span></h1>
+            <p>給与計算システム</p>
         </header>
 
-        <section class="settings-panel">
-            <h3 class="panel-title">
-                <i class="fas fa-cogs"></i> レート設定
-            </h3>
-            <div class="input-grid">
-                <div class="form-group">
-                    <label for="komaRate" class="input-label">コマ給 <span class="unit">(円)</span></label>
-                    <input type="number" id="komaRate" value="1870" class="futuristic-input" data-label="Koma Rate">
-                </div>
-                <div class="form-group">
-                    <label for="procraRate" class="input-label">交通費 <span class="unit">(円)</span></label>
-                    <input type="number" id="procraRate" value="340" class="futuristic-input" data-label="Procra Rate">
-                </div>
-                <div class="form-group">
-                    <label for="dailyAllowanceRate" class="input-label">日次手当 <span class="unit">(円/日)</span></label>
-                    <input type="number" id="dailyAllowanceRate" value="490" class="futuristic-input" data-label="Daily Allowance">
-                </div>
-                <div class="form-group">
-                    <label for="adminAllowanceRate" class="input-label">事務給 <span class="unit">(円)</span></label>
-                    <input type="number" id="adminAllowanceRate" value="1175" class="futuristic-input" data-label="Admin Rate">
-                </div>
-            </div>
-        </section>
+        <nav class="tab-bar" role="tablist" aria-label="画面切り替え">
+            <button type="button" class="tab" role="tab" id="tab-input" aria-controls="panel-input" aria-selected="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>
+                入力
+            </button>
+            <button type="button" class="tab" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>
+                設定
+            </button>
+        </nav>
 
-        <section class="data-panel">
-            <h3 class="panel-title">
-                <i class="fas fa-chart-line"></i> 勤務データ入力
-            </h3>
-            <div class="input-grid">
-                <div class="form-group">
-                    <label for="koma" class="input-label">コマ数</label>
-                    <input type="number" id="koma" placeholder="例: 10" class="futuristic-input" data-label="Koma Count">
+        <main>
+            <section class="panel" id="panel-input" role="tabpanel" aria-labelledby="tab-input">
+                <h2>勤務データ</h2>
+                <div class="fields">
+                <div class="field">
+                    <label for="koma">コマ数</label>
+                    <div class="field-control">
+                        <input type="number" id="koma" min="0" inputmode="numeric" placeholder="10">
+                        <span class="unit">コマ</span>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="procra" class="input-label">出勤日数</label>
-                    <input type="number" id="procra" placeholder="例: 12" class="futuristic-input" data-label="Procra Count">
+                <div class="field">
+                    <label for="procra">出勤日数</label>
+                    <div class="field-control">
+                        <input type="number" id="procra" min="0" inputmode="numeric" placeholder="12">
+                        <span class="unit">日</span>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="dailyAllowance" class="input-label">授業日出勤日数 <span class="unit"></span></label>
-                    <input type="number" id="dailyAllowance" placeholder="例: 10" class="futuristic-input" data-label="Work Days">
+                <div class="field">
+                    <label for="dailyAllowance">授業日出勤日数</label>
+                    <div class="field-control">
+                        <input type="number" id="dailyAllowance" min="0" inputmode="numeric" placeholder="10">
+                        <span class="unit">日</span>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="adminAllowance" class="input-label">事務労働時間</label>
-                    <input type="number" id="adminAllowance" placeholder="例: 2" class="futuristic-input" data-label="Admin Hours">
+                <div class="field">
+                    <label for="adminAllowance">事務労働時間</label>
+                    <div class="field-control">
+                        <input type="number" id="adminAllowance" min="0" inputmode="decimal" step="any" placeholder="2">
+                        <span class="unit">時間</span>
+                    </div>
                 </div>
-            </div>
-        </section>
+                </div>
 
-        <button id="calculate" class="futuristic-button">
-            <i class="fas fa-calculator"></i> 計算実行
-        </button>
+                <button type="button" id="calculate" class="calculate">計算する</button>
 
-        <div class="result-display">
-            <span class="result-label">合計給与:</span>
-            <span id="result" class="result-value">--- 円</span>
-        </div>
+                <div class="result" aria-live="polite">
+                    <span class="result-label">合計給与</span>
+                    <span id="result" class="result-value">--- 円</span>
+                </div>
+            </section>
+
+            <section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+                <h2>単価</h2>
+                <div class="fields">
+                <div class="field">
+                    <label for="komaRate">コマ給</label>
+                    <div class="field-control">
+                        <input type="number" id="komaRate" min="0" inputmode="numeric" value="1870">
+                        <span class="unit">円/コマ</span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="procraRate">交通費</label>
+                    <div class="field-control">
+                        <input type="number" id="procraRate" min="0" inputmode="numeric" value="340">
+                        <span class="unit">円/日</span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="dailyAllowanceRate">日次手当</label>
+                    <div class="field-control">
+                        <input type="number" id="dailyAllowanceRate" min="0" inputmode="numeric" value="490">
+                        <span class="unit">円/日</span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="adminAllowanceRate">事務給</label>
+                    <div class="field-control">
+                        <input type="number" id="adminAllowanceRate" min="0" inputmode="numeric" value="1175">
+                        <span class="unit">円/時間</span>
+                    </div>
+                </div>
+                </div>
+                <p class="note">変更した単価は、次に「計算する」を押したときに反映されます。</p>
+            </section>
+        </main>
     </div>
     <script src="payRoll.js"></script>
 </body>

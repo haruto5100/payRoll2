@@ -1,4 +1,30 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // タブの切り替え
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+
+    const selectTab = (selectedTab) => {
+        tabs.forEach((tab) => {
+            const isSelected = tab === selectedTab;
+            tab.setAttribute('aria-selected', String(isSelected));
+            tab.tabIndex = isSelected ? 0 : -1;
+            document.getElementById(tab.getAttribute('aria-controls')).hidden = !isSelected;
+        });
+        window.scrollTo(0, 0);
+    };
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectTab(tab));
+        // 左右の矢印キーでも切り替えられるようにする
+        tab.addEventListener('keydown', (event) => {
+            const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+            if (!step) return;
+            event.preventDefault();
+            const nextTab = tabs[(index + step + tabs.length) % tabs.length];
+            selectTab(nextTab);
+            nextTab.focus();
+        });
+    });
+
     // ボタンのクリックイベントリスナー
     const calculateButton = document.getElementById('calculate');
     const resultElement = document.getElementById('result');
@@ -28,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // 短い遅延後に値をセットし、アニメーションクラスを追加
         setTimeout(() => {
-            resultElement.textContent = `${salary.toFixed(0)}円`;
+            resultElement.textContent = `${Math.round(salary).toLocaleString('ja-JP')} 円`;
             resultElement.classList.add('active');
         }, 50); // わずかな遅延
     });

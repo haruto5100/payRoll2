@@ -1,357 +1,268 @@
 :root {
-    --primary-color: #00e676; /* ネオングリーン */
-    --secondary-color: #00b0ff; /* ネオンブルー */
-    --background-dark: #1a1a2e;
-    --background-light: #2c2c4d;
-    --text-color-light: #e0e0e0;
-    --border-color: #4a4a6e;
-    --glow-color: #00ff8c;
-    --font-futuristic: 'Orbitron', sans-serif;
-    --mobile-padding: 15px; /* モバイル用余白変数 */
+    --bg: #eef2f1;
+    --surface: #ffffff;
+    --text: #14282b;
+    --text-sub: #566b6d;
+    --line: #d9e2e0;
+    --accent: #0b6b62;
+    --accent-dark: #08544d;
+    --tab-height: 64px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 body {
-    font-family: var(--font-futuristic);
-    margin: 20px; /* デスクトップ時の全体余白 */
-    padding: 0;
-    background: linear-gradient(135deg, var(--background-dark), var(--background-light));
-    color: var(--text-color-light);
-    position: relative;
-    overflow-x: hidden;
-    box-sizing: border-box;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+    line-height: 1.5;
 }
 
-body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle at center, rgba(0, 230, 118, 0.1) 0%, transparent 70%);
-    pointer-events: none;
-    animation: pulseGlow 15s infinite alternate;
-    z-index: -1;
+button,
+input {
+    font: inherit;
+    color: inherit;
 }
 
-@keyframes pulseGlow {
-    0% { transform: scale(1); opacity: 0.1; }
-    50% { transform: scale(1.1); opacity: 0.2; }
-    100% { transform: scale(1); opacity: 0.1; }
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
 }
 
-.container {
-    background-color: rgba(30, 30, 60, 0.7);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    padding: 40px; /* デスクトップ時のコンテナ内部パディング */
-    box-shadow: 0 0 30px rgba(0, 230, 118, 0.3), 0 0 60px rgba(0, 176, 255, 0.2);
-    max-width: 600px;
-    width: calc(100% - (var(--mobile-padding) * 2)); /* bodyの左右余白を考慮 */
+/* 下部に固定したタブバーと重ならないように余白を取る */
+.app {
+    max-width: 520px;
     margin: 0 auto;
-    text-align: center;
-    position: relative;
-    z-index: 1;
-    min-height: auto;
-    box-sizing: border-box;
+    padding: 24px 16px calc(var(--tab-height) + 32px + env(safe-area-inset-bottom));
 }
 
 .header {
-    margin-bottom: 30px;
+    margin-bottom: 24px;
 }
 
-.title {
-    font-size: 2.8em;
-    color: var(--primary-color);
-    margin-bottom: 5px;
-    text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
-    letter-spacing: 2px;
+.header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.3;
 }
 
 .version {
-    font-size: 0.5em;
-    vertical-align: super;
-    color: var(--secondary-color);
-    text-shadow: none;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--text-sub);
 }
 
-.tagline {
-    font-size: 1.1em;
-    color: var(--text-color-light);
-    opacity: 0.8;
+.header p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--text-sub);
 }
 
-.panel-title {
-    font-size: 1.6em;
-    color: var(--secondary-color);
-    margin-top: 30px;
-    margin-bottom: 20px;
-    border-bottom: 2px solid rgba(0, 176, 255, 0.3);
-    padding-bottom: 10px;
+/* タブバー */
+.tab-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    text-shadow: 0 0 8px rgba(0, 176, 255, 0.5);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--surface);
+    border-top: 1px solid var(--line);
 }
 
-.panel-title i {
-    margin-right: 10px;
-    color: var(--primary-color);
-}
-
-.input-grid {
-    display: grid;
-    grid-template-columns: 1fr; /* 常に1列表示 */
-    gap: 25px; /* 各フォームグループ間の縦方向のスペース */
-    margin-bottom: 30px;
-}
-
-.form-group {
-    text-align: center;
-    position: relative;
+.tab {
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: var(--tab-height);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-sub);
+    font-size: 0.8rem;
+    cursor: pointer;
 }
 
-.input-label {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 0.9em;
-    color: var(--text-color-light);
-    opacity: 0.7;
-    position: relative;
-    padding-left: 0;
-    text-align: center;
+.tab:focus-visible {
+    outline-offset: -4px;
 }
 
-.input-label::before {
-    content: none;
+.tab[aria-selected="true"] {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.tab svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* 入力欄 */
+.panel h2 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+}
+
+.fields {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 0 16px;
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+}
+
+.field + .field {
+    border-top: 1px solid var(--line);
+}
+
+.field-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.field input {
+    width: 104px;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--bg);
+    font-size: 1.125rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    appearance: textfield;
+}
+
+.field input::-webkit-inner-spin-button,
+.field input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.field input::placeholder {
+    color: var(--text-sub);
+    opacity: 0.55;
 }
 
 .unit {
-    font-size: 0.8em;
-    opacity: 0.6;
+    width: 4em;
+    font-size: 0.8rem;
+    color: var(--text-sub);
 }
 
-.futuristic-input {
+.note {
+    margin: 12px 0 0;
+    font-size: 0.8rem;
+    color: var(--text-sub);
+}
+
+/* 計算ボタンと結果 */
+.calculate {
     width: 100%;
-    max-width: 300px;
-    padding: 14px 18px; /* タップしやすいパディング */
-    background-color: rgba(40, 40, 80, 0.6);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    color: var(--primary-color);
-    font-size: 1.1em; /* モバイルでは少し小さく調整する場合あり */
-    outline: none;
-    transition: all 0.3s ease;
-    box-shadow: inset 0 0 8px rgba(0, 230, 118, 0.1);
-    appearance: none;
-}
-
-.futuristic-input:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 15px rgba(0, 230, 118, 0.5), inset 0 0 10px rgba(0, 230, 118, 0.3);
-    background-color: rgba(50, 50, 90, 0.8);
-}
-
-.futuristic-input:not(:placeholder-shown) + .input-label,
-.futuristic-input:focus + .input-label {
-    color: var(--primary-color);
-    opacity: 1;
-}
-
-.futuristic-button {
-    width: 100%;
-    max-width: 350px;
-    margin: 20px auto 0 auto;
-    padding: 15px 20px; /* タップしやすいパディング */
-    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-    color: var(--background-dark);
-    border: none;
-    border-radius: 10px;
+    height: 52px;
+    margin-top: 16px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
     cursor: pointer;
-    font-size: 1.3em;
-    font-weight: bold;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    transition: all 0.3s ease;
-    box-shadow: 0 0 20px rgba(0, 230, 118, 0.5);
+}
+
+.calculate:hover,
+.calculate:active {
+    background: var(--accent-dark);
+}
+
+.result {
     display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.futuristic-button i {
-    margin-right: 10px;
-    font-size: 1.2em;
-}
-
-.futuristic-button:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 0 30px rgba(0, 230, 118, 0.7), 0 0 40px rgba(0, 176, 255, 0.5);
-    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
-}
-
-.futuristic-button:active {
-    transform: translateY(0);
-    box-shadow: 0 0 10px rgba(0, 230, 118, 0.3);
-}
-
-.result-display {
-    margin-top: 40px;
-    padding: 20px;
-    background-color: rgba(40, 40, 80, 0.8);
-    border: 1px solid var(--primary-color);
-    border-radius: 15px;
-    display: flex;
-    justify-content: center;
+    flex-wrap: wrap;
     align-items: baseline;
-    box-shadow: 0 0 25px rgba(0, 230, 118, 0.4);
-    position: relative;
-    overflow: hidden;
-    max-width: 400px;
-    margin: 40px auto 0 auto;
-    box-sizing: border-box;
-}
-
-.result-display::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(45deg, transparent 49%, var(--primary-color) 50%, transparent 51%);
-    background-size: 200% 200%;
-    animation: scanLine 8s infinite linear;
-    opacity: 0.15;
-    pointer-events: none;
-}
-
-@keyframes scanLine {
-    0% { background-position: 100% 0%; }
-    100% { background-position: 0% 100%; }
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-top: 24px;
 }
 
 .result-label {
-    font-size: 1.4em;
-    color: var(--text-color-light);
-    margin-right: 15px;
-    opacity: 0.9;
+    font-weight: 700;
 }
 
 .result-value {
-    font-size: 2.5em;
-    font-weight: bold;
-    color: var(--glow-color);
-    text-shadow: 0 0 15px var(--glow-color), 0 0 25px rgba(0, 255, 140, 0.6);
-    letter-spacing: 1px;
-    transition: transform 0.2s ease;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
 }
 
 .result-value.active {
-    transform: scale(1.05);
+    animation: result-in 0.25s ease-out;
 }
 
-.form-group:hover .input-label {
-    color: var(--primary-color);
-    text-shadow: 0 0 8px var(--primary-color);
+@keyframes result-in {
+    from { opacity: 0; transform: translateY(6px); }
 }
 
-/* ==================================================================== */
-/* モバイルフレンドリーのためのメディアクエリ */
-/* 小さい画面 (例: スマートフォン縦向き, max-width: 480px) */
-@media screen and (max-width: 480px) {
-    body {
-        margin: var(--mobile-padding); /* bodyの余白を小さくする */
-    }
-
-    .container {
-        padding: 25px; /* コンテナ内部のパディングを小さくする */
-        border-radius: 15px; /* 角丸を少し小さくする */
-        width: calc(100% - (var(--mobile-padding) * 2)); /* bodyの余白に合わせて調整 */
-    }
-
-    .title {
-        font-size: 2.2em; /* タイトルフォントを小さく */
-    }
-
-    .tagline {
-        font-size: 1em; /* タグラインフォントを小さく */
-    }
-
-    .panel-title {
-        font-size: 1.4em; /* パネルタイトルフォントを小さく */
-        margin-top: 25px;
-        margin-bottom: 15px;
-    }
-
-    .input-grid {
-        gap: 20px; /* 入力グループ間のギャップを少し小さく */
-        margin-bottom: 25px;
-    }
-
-    .input-label {
-        font-size: 0.85em; /* ラベルフォントを小さく */
-    }
-
-    .futuristic-input {
-        padding: 12px 15px; /* 入力欄のパディングを少し小さく */
-        font-size: 1em; /* 入力欄フォントを調整 */
-        max-width: 280px; /* モバイルでの最大幅を調整 */
-    }
-
-    .futuristic-button {
-        padding: 12px 15px; /* ボタンのパディングを小さく */
-        font-size: 1.1em; /* ボタンのフォントを小さく */
-        max-width: 300px; /* モバイルでの最大幅を調整 */
-    }
-
-    .result-display {
-        margin-top: 30px;
-        padding: 15px; /* 結果表示部分のパディングを小さく */
-        max-width: 350px; /* モバイルでの最大幅を調整 */
-    }
-
-    .result-label {
-        font-size: 1.2em; /* 結果ラベルフォントを小さく */
-    }
-
-    .result-value {
-        font-size: 2em; /* 結果値フォントを小さく */
+@media (prefers-reduced-motion: reduce) {
+    .result-value.active {
+        animation: none;
     }
 }
 
-/* 中程度の画面 (例: タブレット縦向き, max-width: 768px) */
-@media screen and (max-width: 768px) and (min-width: 481px) {
-    body {
-        margin: 25px;
+/* 広い画面ではタブバーを見出しの下に置く */
+@media (min-width: 640px) {
+    .app {
+        padding: 48px 16px;
     }
 
-    .container {
-        padding: 30px;
-        width: calc(100% - 50px); /* bodyの左右margin (25px*2=50px) を引いた幅 */
+    .tab-bar {
+        position: static;
+        margin-bottom: 24px;
+        padding: 0;
+        background: none;
+        border-top: 0;
+        border-bottom: 1px solid var(--line);
     }
 
-    .title {
-        font-size: 2.5em;
+    .tab {
+        flex-direction: row;
+        gap: 8px;
+        height: 48px;
+        margin-bottom: -1px;
+        border-bottom: 3px solid transparent;
+        font-size: 1rem;
     }
 
-    .panel-title {
-        font-size: 1.5em;
+    .tab[aria-selected="true"] {
+        border-bottom-color: var(--accent);
     }
 
-    .futuristic-input {
-        max-width: 320px;
-    }
-
-    .futuristic-button {
-        max-width: 380px;
-    }
-
-    .result-display {
-        max-width: 450px;
+    .tab svg {
+        width: 20px;
+        height: 20px;
     }
 }
