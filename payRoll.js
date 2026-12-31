@@ -56,6 +56,20 @@ document.addEventListener('DOMContentLoaded', () => {
         input.addEventListener('input', saveValues);
     });
 
+    // 配色の選択と保存（保存した配色の反映は index.html の先頭で行う）
+    const THEME_KEY = 'payRoll2-theme';
+    document.querySelectorAll('input[name="theme"]').forEach((radio) => {
+        radio.checked = radio.value === (document.documentElement.dataset.theme || 'blue');
+        radio.addEventListener('change', () => {
+            document.documentElement.dataset.theme = radio.value;
+            try {
+                localStorage.setItem(THEME_KEY, radio.value);
+            } catch {
+                // 保存できない環境でも配色の切り替えは続けられるようにする
+            }
+        });
+    });
+
     // ボタンのクリックイベントリスナー
     const calculateButton = document.getElementById('calculate');
     const resultElement = document.getElementById('result');

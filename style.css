@@ -1,12 +1,86 @@
+/* 配色に関係なく共通の値 */
 :root {
-    --bg: #eef2f1;
-    --surface: #ffffff;
-    --text: #14282b;
-    --text-sub: #566b6d;
-    --line: #d9e2e0;
-    --accent: #0b6b62;
-    --accent-dark: #08544d;
+    --glass-blur: blur(18px) saturate(140%);
     --tab-height: 64px;
+}
+
+/* 配色。html の data-theme で切り替える（指定がなければ青）
+   設定画面の見本にも同じ data-theme を付け、ここの色をそのまま使う */
+:root,
+[data-theme="blue"] {
+    color-scheme: dark;
+    --bg: #0a2a66;
+    --backdrop: linear-gradient(#06193f, #0c3a86 60%, #1560b0);
+    --text: #f3f8ff;
+    --text-sub: #c9daf2;
+    --accent: #93e4ff;
+    --accent-strong: #bdefff;
+    --on-accent: #04243f;
+    --glass: rgba(6, 28, 78, 0.5);
+    --glass-solid: #0d2f6b;
+    --glass-edge: rgba(255, 255, 255, 0.26);
+    --glass-inset: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 16px 40px rgba(0, 10, 40, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    --selected: rgba(255, 255, 255, 0.18);
+    --input-edge: rgba(255, 255, 255, 0.45);
+    --line: rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="white"] {
+    color-scheme: light;
+    --bg: #f4f7f9;
+    --backdrop: linear-gradient(#ffffff, #f5f8fa 60%, #e8eff3);
+    --text: #14202b;
+    --text-sub: #44525e;
+    --accent: #00665a;
+    --accent-strong: #004d44;
+    --on-accent: #ffffff;
+    --glass: rgba(255, 255, 255, 0.5);
+    --glass-solid: #ffffff;
+    --glass-edge: rgba(255, 255, 255, 0.95);
+    --glass-inset: rgba(255, 255, 255, 0.55);
+    --glass-shadow: 0 14px 36px rgba(30, 60, 80, 0.18), inset 0 1px 0 #ffffff;
+    --selected: rgba(0, 102, 90, 0.13);
+    --input-edge: rgba(20, 32, 43, 0.45);
+    --line: rgba(20, 32, 43, 0.13);
+}
+
+[data-theme="black"] {
+    color-scheme: dark;
+    --bg: #08080a;
+    --backdrop: linear-gradient(#000000, #0a0a0c 60%, #17181b);
+    --text: #f5f5f6;
+    --text-sub: #c5c7cb;
+    --accent: #7df0c0;
+    --accent-strong: #a5f8d6;
+    --on-accent: #052a22;
+    --glass: rgba(24, 25, 28, 0.55);
+    --glass-solid: #1c1d20;
+    --glass-edge: rgba(255, 255, 255, 0.2);
+    --glass-inset: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    --selected: rgba(255, 255, 255, 0.15);
+    --input-edge: rgba(255, 255, 255, 0.42);
+    --line: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="green"] {
+    color-scheme: dark;
+    --bg: #07382a;
+    --backdrop: linear-gradient(#03201a, #084a37 60%, #12704f);
+    --text: #f3fbf6;
+    --text-sub: #c8e2d4;
+    --accent: #dcf58a;
+    --accent-strong: #ebfbb6;
+    --on-accent: #1d2c04;
+    --glass: rgba(3, 42, 31, 0.52);
+    --glass-solid: #0a3e2f;
+    --glass-edge: rgba(255, 255, 255, 0.24);
+    --glass-inset: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 16px 40px rgba(0, 20, 12, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    --selected: rgba(255, 255, 255, 0.17);
+    --input-edge: rgba(255, 255, 255, 0.45);
+    --line: rgba(255, 255, 255, 0.15);
 }
 
 *,
@@ -19,12 +93,34 @@
     display: none !important;
 }
 
+html {
+    background: var(--bg);
+}
+
 body {
     margin: 0;
-    background: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
     line-height: 1.5;
+}
+
+/* 背景。スクロールしても動かないように固定する */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--backdrop);
+}
+
+/* すりガラスの面 */
+.panel,
+.tab-bar {
+    background: var(--glass);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
 }
 
 button,
@@ -42,7 +138,7 @@ input {
 .app {
     max-width: 520px;
     margin: 0 auto;
-    padding: 24px 16px calc(var(--tab-height) + 32px + env(safe-area-inset-bottom));
+    padding: 24px 16px calc(var(--tab-height) + 48px + env(safe-area-inset-bottom));
 }
 
 .header {
@@ -70,12 +166,13 @@ input {
 /* タブバー */
 .tab-bar {
     position: fixed;
-    inset: auto 0 0;
+    inset: auto 16px calc(16px + env(safe-area-inset-bottom));
     z-index: 1;
     display: flex;
-    padding-bottom: env(safe-area-inset-bottom);
-    background: var(--surface);
-    border-top: 1px solid var(--line);
+    gap: 4px;
+    height: var(--tab-height);
+    padding: 5px;
+    border-radius: 999px;
 }
 
 .tab {
@@ -85,20 +182,17 @@ input {
     align-items: center;
     justify-content: center;
     gap: 2px;
-    height: var(--tab-height);
     padding: 0;
     border: 0;
+    border-radius: 999px;
     background: none;
     color: var(--text-sub);
     font-size: 0.8rem;
     cursor: pointer;
 }
 
-.tab:focus-visible {
-    outline-offset: -4px;
-}
-
 .tab[aria-selected="true"] {
+    background: var(--selected);
     color: var(--accent);
     font-weight: 700;
 }
@@ -114,15 +208,14 @@ input {
 }
 
 /* 入力欄 */
-.panel h2 {
-    margin: 0 0 8px;
-    font-size: 1rem;
+.panel {
+    padding: 20px 16px;
+    border-radius: 24px;
 }
 
-.fields {
-    background: var(--surface);
-    border-radius: 12px;
-    padding: 0 16px;
+.panel h2 {
+    margin: 0 0 4px;
+    font-size: 1rem;
 }
 
 .field {
@@ -148,9 +241,9 @@ input {
     width: 104px;
     height: 44px;
     padding: 0 12px;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    background: var(--bg);
+    border: 1px solid var(--input-edge);
+    border-radius: 12px;
+    background: var(--glass-inset);
     font-size: 1.125rem;
     font-variant-numeric: tabular-nums;
     text-align: right;
@@ -165,7 +258,7 @@ input {
 
 .field input::placeholder {
     color: var(--text-sub);
-    opacity: 0.55;
+    opacity: 0.6;
 }
 
 .unit {
@@ -180,22 +273,99 @@ input {
     color: var(--text-sub);
 }
 
+/* 配色の選択 */
+.note + h2 {
+    margin-top: 28px;
+}
+
+.themes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.theme {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.theme input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.swatch {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 56px;
+    border: 1px solid var(--input-edge);
+    border-radius: 14px;
+    background: var(--backdrop);
+    color: var(--accent);
+}
+
+.swatch svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    visibility: hidden;
+}
+
+.theme input:checked ~ .swatch svg {
+    visibility: visible;
+}
+
+.theme input:checked ~ .theme-name {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.theme:has(input:checked)::before {
+    content: "";
+    position: absolute;
+    inset: -4px -4px auto;
+    height: 64px;
+    border: 2px solid var(--accent);
+    border-radius: 18px;
+}
+
+.theme input:focus-visible ~ .swatch {
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+}
+
 /* 計算ボタンと結果 */
 .calculate {
     width: 100%;
     height: 52px;
     margin-top: 16px;
     border: 0;
-    border-radius: 12px;
+    border-radius: 16px;
     background: var(--accent);
-    color: #ffffff;
+    color: var(--on-accent);
     font-weight: 700;
     cursor: pointer;
 }
 
 .calculate:hover,
 .calculate:active {
-    background: var(--accent-dark);
+    background: var(--accent-strong);
 }
 
 .result {
@@ -233,6 +403,23 @@ input {
     }
 }
 
+/* すりガラスを使えない、または透明効果を減らす設定の環境では不透明な面にする */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .panel,
+    .tab-bar {
+        background: var(--glass-solid);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .panel,
+    .tab-bar {
+        background: var(--glass-solid);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
 /* 広い画面ではタブバーを見出しの下に置く */
 @media (min-width: 640px) {
     .app {
@@ -241,28 +428,22 @@ input {
 
     .tab-bar {
         position: static;
-        margin-bottom: 24px;
-        padding: 0;
-        background: none;
-        border-top: 0;
-        border-bottom: 1px solid var(--line);
+        height: 56px;
+        margin-bottom: 16px;
     }
 
     .tab {
         flex-direction: row;
         gap: 8px;
-        height: 48px;
-        margin-bottom: -1px;
-        border-bottom: 3px solid transparent;
         font-size: 1rem;
-    }
-
-    .tab[aria-selected="true"] {
-        border-bottom-color: var(--accent);
     }
 
     .tab svg {
         width: 20px;
         height: 20px;
+    }
+
+    .panel {
+        padding: 28px;
     }
 }

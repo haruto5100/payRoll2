@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>PayRoll2 ver.2.0</title>
+    <script>
+        // 保存した配色を最初の描画より前に反映する（別の配色が一瞬見えるのを防ぐ）
+        try {
+            document.documentElement.dataset.theme = localStorage.getItem('payRoll2-theme') || 'blue';
+        } catch {}
+    </script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -99,6 +105,30 @@
                 </div>
                 </div>
                 <p class="note">変更した単価は自動で保存され、次に「計算する」を押したときに反映されます。</p>
+
+                <h2 id="theme-heading">背景の色</h2>
+                <div class="themes" role="radiogroup" aria-labelledby="theme-heading">
+                    <label class="theme">
+                        <input type="radio" name="theme" value="white">
+                        <span class="swatch" data-theme="white"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+                        <span class="theme-name">白</span>
+                    </label>
+                    <label class="theme">
+                        <input type="radio" name="theme" value="black">
+                        <span class="swatch" data-theme="black"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+                        <span class="theme-name">黒</span>
+                    </label>
+                    <label class="theme">
+                        <input type="radio" name="theme" value="blue" checked>
+                        <span class="swatch" data-theme="blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+                        <span class="theme-name">青</span>
+                    </label>
+                    <label class="theme">
+                        <input type="radio" name="theme" value="green">
+                        <span class="swatch" data-theme="green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+                        <span class="theme-name">緑</span>
+                    </label>
+                </div>
             </section>
         </main>
     </div>
