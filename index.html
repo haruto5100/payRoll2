@@ -10,7 +10,7 @@
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="payRoll">
-    <meta name="theme-color" content="#1456a0">
+    <meta name="theme-color" content="#0a2540">
     <script>
         // 保存した配色を最初の描画より前に反映する（別の配色が一瞬見えるのを防ぐ）
         try {
@@ -39,102 +39,109 @@
 
         <main>
             <section class="panel" id="panel-input" role="tabpanel" aria-labelledby="tab-input">
-                <h2>勤務データ</h2>
-                <div class="fields">
-                <div class="field">
-                    <label for="koma">コマ数</label>
-                    <div class="field-control">
-                        <input type="number" id="koma" min="0" inputmode="numeric" placeholder="10">
-                        <span class="unit">コマ</span>
-                    </div>
-                </div>
-                <div class="field">
-                    <label for="procra">出勤日数</label>
-                    <div class="field-control">
-                        <input type="number" id="procra" min="0" inputmode="numeric" placeholder="12">
-                        <span class="unit">日</span>
-                    </div>
-                </div>
-                <div class="field">
-                    <label for="dailyAllowance">授業日出勤日数</label>
-                    <div class="field-control">
-                        <input type="number" id="dailyAllowance" min="0" inputmode="numeric" placeholder="10">
-                        <span class="unit">日</span>
-                    </div>
-                </div>
-                <div class="field">
-                    <label for="adminAllowance">事務労働時間</label>
-                    <div class="field-control">
-                        <input type="number" id="adminAllowance" min="0" inputmode="decimal" step="any" placeholder="2">
-                        <span class="unit">時間</span>
-                    </div>
-                </div>
-                </div>
-
-                <button type="button" id="calculate" class="calculate">計算する</button>
-
-                <div class="result" aria-live="polite">
+                <div class="card result" aria-live="polite">
                     <span class="result-label">合計給与</span>
                     <span id="result" class="result-value">--- 円</span>
                 </div>
+
+                <div class="card">
+                    <h2>勤務データ</h2>
+                    <div class="field">
+                        <label for="koma">コマ数</label>
+                        <div class="field-control">
+                            <input type="number" id="koma" min="0" inputmode="numeric" placeholder="10">
+                            <span class="unit">コマ</span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="procra">出勤日数</label>
+                        <div class="field-control">
+                            <input type="number" id="procra" min="0" inputmode="numeric" placeholder="12">
+                            <span class="unit">日</span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="dailyAllowance">授業日出勤日数</label>
+                        <div class="field-control">
+                            <input type="number" id="dailyAllowance" min="0" inputmode="numeric" placeholder="10">
+                            <span class="unit">日</span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="adminAllowance">事務労働時間</label>
+                        <div class="field-control">
+                            <input type="number" id="adminAllowance" min="0" inputmode="decimal" step="any" placeholder="2">
+                            <span class="unit">時間</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" id="calculate" class="calculate">計算する</button>
             </section>
 
             <section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
-                <h2>単価</h2>
-                <div class="fields">
-                <div class="field">
-                    <label for="komaRate">コマ給</label>
-                    <div class="field-control">
-                        <input type="number" id="komaRate" min="0" inputmode="numeric" value="1870">
-                        <span class="unit">円/コマ</span>
+                <div class="card">
+                    <h2>単価</h2>
+                    <div class="field">
+                        <label for="komaRate">コマ給</label>
+                        <div class="field-control">
+                            <input type="number" id="komaRate" min="0" inputmode="numeric" value="1870">
+                            <span class="unit">円/コマ</span>
+                        </div>
                     </div>
-                </div>
-                <div class="field">
-                    <label for="procraRate">交通費</label>
-                    <div class="field-control">
-                        <input type="number" id="procraRate" min="0" inputmode="numeric" value="340">
-                        <span class="unit">円/日</span>
+                    <div class="field">
+                        <label for="procraRate">交通費</label>
+                        <div class="field-control">
+                            <input type="number" id="procraRate" min="0" inputmode="numeric" value="340">
+                            <span class="unit">円/日</span>
+                        </div>
                     </div>
-                </div>
-                <div class="field">
-                    <label for="dailyAllowanceRate">日次手当</label>
-                    <div class="field-control">
-                        <input type="number" id="dailyAllowanceRate" min="0" inputmode="numeric" value="490">
-                        <span class="unit">円/日</span>
+                    <div class="field">
+                        <label for="dailyAllowanceRate">日次手当</label>
+                        <div class="field-control">
+                            <input type="number" id="dailyAllowanceRate" min="0" inputmode="numeric" value="490">
+                            <span class="unit">円/日</span>
+                        </div>
                     </div>
-                </div>
-                <div class="field">
-                    <label for="adminAllowanceRate">事務給</label>
-                    <div class="field-control">
-                        <input type="number" id="adminAllowanceRate" min="0" inputmode="numeric" value="1175">
-                        <span class="unit">円/時間</span>
+                    <div class="field">
+                        <label for="adminAllowanceRate">事務給</label>
+                        <div class="field-control">
+                            <input type="number" id="adminAllowanceRate" min="0" inputmode="numeric" value="1175">
+                            <span class="unit">円/時間</span>
+                        </div>
                     </div>
+                    <p class="note">変更した単価は自動で保存され、次に「計算する」を押したときに反映されます。</p>
                 </div>
-                </div>
-                <p class="note">変更した単価は自動で保存され、次に「計算する」を押したときに反映されます。</p>
 
-                <h2 id="theme-heading">背景の色</h2>
-                <div class="themes" role="radiogroup" aria-labelledby="theme-heading">
-                    <label class="theme">
-                        <input type="radio" name="theme" value="white">
-                        <span class="swatch" data-theme="white"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
-                        <span class="theme-name">白</span>
-                    </label>
-                    <label class="theme">
-                        <input type="radio" name="theme" value="black">
-                        <span class="swatch" data-theme="black"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
-                        <span class="theme-name">黒</span>
-                    </label>
-                    <label class="theme">
-                        <input type="radio" name="theme" value="blue" checked>
-                        <span class="swatch" data-theme="blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
-                        <span class="theme-name">青</span>
-                    </label>
-                    <label class="theme">
-                        <input type="radio" name="theme" value="green">
-                        <span class="swatch" data-theme="green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
-                        <span class="theme-name">緑</span>
-                    </label>
+                <div class="card">
+                    <h2 id="theme-heading">背景の色</h2>
+                    <div class="themes" role="radiogroup" aria-labelledby="theme-heading">
+                        <label class="theme">
+                            <input type="radio" name="theme" value="blue" checked>
+                            <span class="swatch" data-theme="blue"><span class="swatch-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span></span>
+                            <span class="theme-name">青</span>
+                        </label>
+                        <label class="theme">
+                            <input type="radio" name="theme" value="green">
+                            <span class="swatch" data-theme="green"><span class="swatch-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span></span>
+                            <span class="theme-name">緑</span>
+                        </label>
+                        <label class="theme">
+                            <input type="radio" name="theme" value="purple">
+                            <span class="swatch" data-theme="purple"><span class="swatch-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span></span>
+                            <span class="theme-name">紫</span>
+                        </label>
+                        <label class="theme">
+                            <input type="radio" name="theme" value="black">
+                            <span class="swatch" data-theme="black"><span class="swatch-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span></span>
+                            <span class="theme-name">黒</span>
+                        </label>
+                        <label class="theme">
+                            <input type="radio" name="theme" value="white">
+                            <span class="swatch" data-theme="white"><span class="swatch-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span></span>
+                            <span class="theme-name">白</span>
+                        </label>
+                    </div>
                 </div>
             </section>
         </main>
