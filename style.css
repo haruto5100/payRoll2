@@ -10,7 +10,7 @@
 [data-theme="blue"] {
     color-scheme: dark;
     --bg: #0a2a66;
-    --backdrop: linear-gradient(#06193f, #0c3a86 60%, #1560b0);
+    --backdrop: linear-gradient(#1456a0, #0c3a86 40%, #04122f);
     --text: #f3f8ff;
     --text-sub: #c9daf2;
     --accent: #93e4ff;
@@ -29,7 +29,7 @@
 [data-theme="white"] {
     color-scheme: light;
     --bg: #f4f7f9;
-    --backdrop: linear-gradient(#ffffff, #f5f8fa 60%, #e8eff3);
+    --backdrop: linear-gradient(#ffffff, #eef3f6 40%, #cbd7de);
     --text: #14202b;
     --text-sub: #44525e;
     --accent: #00665a;
@@ -48,7 +48,7 @@
 [data-theme="black"] {
     color-scheme: dark;
     --bg: #08080a;
-    --backdrop: linear-gradient(#000000, #0a0a0c 60%, #17181b);
+    --backdrop: linear-gradient(#2b2d31, #141517 40%, #000000);
     --text: #f5f5f6;
     --text-sub: #c5c7cb;
     --accent: #7df0c0;
@@ -67,7 +67,7 @@
 [data-theme="green"] {
     color-scheme: dark;
     --bg: #07382a;
-    --backdrop: linear-gradient(#03201a, #084a37 60%, #12704f);
+    --backdrop: linear-gradient(#106447, #084a37 40%, #021712);
     --text: #f3fbf6;
     --text-sub: #c8e2d4;
     --accent: #dcf58a;
