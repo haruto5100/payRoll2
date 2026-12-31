@@ -25,6 +25,37 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // 単価と勤務データをブラウザに保存し、次回開いたときに復元する
+    const STORAGE_KEY = 'payRoll2';
+    const savedInputs = Array.from(document.querySelectorAll('.field input'));
+
+    const loadValues = () => {
+        try {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        } catch {
+            return {}; // 保存データが壊れている、または保存機能が使えない場合は初期値で動かす
+        }
+    };
+
+    const saveValues = () => {
+        // 空欄は保存しない（単価を空欄にした場合、次回は初期値に戻る）
+        const values = {};
+        savedInputs.forEach((input) => {
+            if (input.value !== '') values[input.id] = input.value;
+        });
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(values));
+        } catch {
+            // 保存できない環境でも計算は続けられるようにする
+        }
+    };
+
+    const storedValues = loadValues();
+    savedInputs.forEach((input) => {
+        if (storedValues[input.id] !== undefined) input.value = storedValues[input.id];
+        input.addEventListener('input', saveValues);
+    });
+
     // ボタンのクリックイベントリスナー
     const calculateButton = document.getElementById('calculate');
     const resultElement = document.getElementById('result');
