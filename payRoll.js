@@ -58,10 +58,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 配色の選択と保存（保存した配色の反映は index.html の先頭で行う）
     const THEME_KEY = 'payRoll2-theme';
+
+    // スマホのステータスバーの色を、選んだ配色の背景に合わせる
+    const updateStatusBarColor = () => {
+        const color = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+        document.querySelector('meta[name="theme-color"]').content = color;
+    };
+    updateStatusBarColor();
+
     document.querySelectorAll('input[name="theme"]').forEach((radio) => {
         radio.checked = radio.value === (document.documentElement.dataset.theme || 'blue');
         radio.addEventListener('change', () => {
             document.documentElement.dataset.theme = radio.value;
+            updateStatusBarColor();
             try {
                 localStorage.setItem(THEME_KEY, radio.value);
             } catch {

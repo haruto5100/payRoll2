@@ -5,11 +5,12 @@
 }
 
 /* 配色。html の data-theme で切り替える（指定がなければ青）
+   --bg は背景の上端と同じ色にする（スマホのステータスバーの色にも使う）
    設定画面の見本にも同じ data-theme を付け、ここの色をそのまま使う */
 :root,
 [data-theme="blue"] {
     color-scheme: dark;
-    --bg: #0a2a66;
+    --bg: #1456a0;
     --backdrop: linear-gradient(#1456a0, #0c3a86 40%, #04122f);
     --text: #f3f8ff;
     --text-sub: #c9daf2;
@@ -28,7 +29,7 @@
 
 [data-theme="white"] {
     color-scheme: light;
-    --bg: #f4f7f9;
+    --bg: #ffffff;
     --backdrop: linear-gradient(#ffffff, #eef3f6 40%, #cbd7de);
     --text: #14202b;
     --text-sub: #44525e;
@@ -47,7 +48,7 @@
 
 [data-theme="black"] {
     color-scheme: dark;
-    --bg: #08080a;
+    --bg: #2b2d31;
     --backdrop: linear-gradient(#2b2d31, #141517 40%, #000000);
     --text: #f5f5f6;
     --text-sub: #c5c7cb;
@@ -66,7 +67,7 @@
 
 [data-theme="green"] {
     color-scheme: dark;
-    --bg: #07382a;
+    --bg: #106447;
     --backdrop: linear-gradient(#106447, #084a37 40%, #021712);
     --text: #f3fbf6;
     --text-sub: #c8e2d4;
