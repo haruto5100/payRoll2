@@ -5,13 +5,14 @@
 }
 
 /* 配色。html の data-theme で切り替える（指定がなければ青）
-   --bg は背景の上端と同じ色にする（スマホのステータスバーの色にも使う）
+   --bg は背景の上端の色（スマホのステータスバーにも使う）、--bg-bottom は下端の色
    設定画面の見本にも同じ data-theme を付け、ここの色をそのまま使う */
 :root,
 [data-theme="blue"] {
     color-scheme: dark;
     --bg: #1456a0;
-    --backdrop: linear-gradient(#1456a0, #0c3a86 40%, #04122f);
+    --bg-bottom: #04122f;
+    --backdrop: linear-gradient(var(--bg), #0c3a86 40%, var(--bg-bottom));
     --text: #f3f8ff;
     --text-sub: #c9daf2;
     --accent: #93e4ff;
@@ -30,7 +31,8 @@
 [data-theme="white"] {
     color-scheme: light;
     --bg: #ffffff;
-    --backdrop: linear-gradient(#ffffff, #eef3f6 40%, #cbd7de);
+    --bg-bottom: #cbd7de;
+    --backdrop: linear-gradient(var(--bg), #eef3f6 40%, var(--bg-bottom));
     --text: #14202b;
     --text-sub: #44525e;
     --accent: #00665a;
@@ -49,7 +51,8 @@
 [data-theme="black"] {
     color-scheme: dark;
     --bg: #2b2d31;
-    --backdrop: linear-gradient(#2b2d31, #141517 40%, #000000);
+    --bg-bottom: #000000;
+    --backdrop: linear-gradient(var(--bg), #141517 40%, var(--bg-bottom));
     --text: #f5f5f6;
     --text-sub: #c5c7cb;
     --accent: #7df0c0;
@@ -68,7 +71,8 @@
 [data-theme="green"] {
     color-scheme: dark;
     --bg: #106447;
-    --backdrop: linear-gradient(#106447, #084a37 40%, #021712);
+    --bg-bottom: #021712;
+    --backdrop: linear-gradient(var(--bg), #084a37 40%, var(--bg-bottom));
     --text: #f3fbf6;
     --text-sub: #c8e2d4;
     --accent: #dcf58a;
@@ -112,6 +116,16 @@ body::before {
     inset: 0;
     z-index: -1;
     background: var(--backdrop);
+}
+
+/* 画面の下端とその外側（ホームバーの周辺など）も、背景の下端の色で塗る */
+body::after {
+    content: "";
+    position: fixed;
+    inset: auto 0 -120px;
+    height: 126px;
+    z-index: -1;
+    background-color: var(--bg-bottom);
 }
 
 /* すりガラスの面 */
